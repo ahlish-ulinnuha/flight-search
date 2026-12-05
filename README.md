@@ -264,3 +264,20 @@ Response
 `mockdata/`
 - Sample responses for Garuda Indonesia, AirAsia, Batik Air and Lion Air
 
+
+## Approach and Design Choices
+- Using http.ServerMux for simple routing system so there are no external dependency
+- Using standarized Flight model since each airlance return different JSON reponse, so each has its own parser that maps it to the same model, duration is recalculated from timezone-aware departure and arrival times, and invalid flights are skipped
+- For backoff failed providers: providers limit by 1 second timeout and 3 times call maximum  with backoff, so if there is failed provider still return the success provider with show the failed providers into metadata
+- Duplicate flight will be merge
+- All flights will be store in cache so routing and filtering still executed every request
+- Best Value filter : 70% for price, 30% duration
+- Rate limiter: 10 request per second
+
+
+## Need improvement
+- Round trip search
+- Direct flight still not supported
+- Batik Air cabin class "Y" still not convert
+- Adding unit test
+- Gracefull shutdown
